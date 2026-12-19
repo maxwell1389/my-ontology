@@ -1,0 +1,15 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.env
+
+# 运行产物（图谱/向量索引/日志，均可由 xiyouji.py 重新生成）
+output/
+semantica.log

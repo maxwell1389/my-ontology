@@ -1,0 +1,16 @@
+[project]
+name = "workspace"
+version = "0.1.0"
+description = "semantica 体验：西游记人物关系抽取 + 检索增强问答"
+readme = "README.md"
+requires-python = ">=3.12"
+# 刻意不用 semantica[all]：all 会带入 models-huggingface(torch+13 个 nvidia CUDA 包+triton)、
+# embeddings-local(sentence-transformers→torch)、media(opencv/librosa)、parse-docling 等，
+# 实测合计约 6.8G，而本项目链路完全用不到它们（见 README「依赖裁剪」一节）。
+# 语义抽取全部走 LLM（不用 nlp-spacy），语料只有 txt（不用 parse-pdf），
+# 这里按实际用到的能力逐个声明：
+dependencies = [
+    "semantica[llm-openai,vectorstore-faiss]>=0.7.0",
+    "plotly>=6.0",           # KGVisualizer 可视化实际只依赖 plotly
+    "python-dotenv>=1.2.1",  # 读取 .env
+]
